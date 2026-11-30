@@ -744,6 +744,11 @@ kbd{font-family:var(--f-head);font-size:.8em;background:#fff;border:1px solid va
 .p-main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:1.4rem clamp(1rem,4vw,3rem) 2.5rem}
 .p-main .att-hero{margin-top:0}
 @media (max-width:560px){.p-top .pt-t small{display:none}.p-top .logo-a{height:2.1rem}}
+.att-exam{display:flex;gap:.85rem;align-items:center;margin:1rem 0 0;padding:1rem 1.2rem;border-radius:16px;background:var(--navy);color:#fff;box-shadow:0 10px 24px rgba(0,51,117,.22),inset 0 0 0 2px var(--pink)}
+.att-exam>.ic{flex:none;width:2.6rem;height:2.6rem;padding:.55rem;border-radius:12px;background:var(--pink);color:#fff}
+.att-exam div{display:flex;flex-direction:column;gap:.15rem}
+.att-exam b{font-family:var(--f-head);font-weight:700;font-size:1.05rem;color:var(--pink-t)}
+.att-exam span{font-size:.98rem;line-height:1.6}
 .ok-legend{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .8rem}
 .ok-legend span{display:inline-flex;align-items:center;gap:.3rem;font-size:.8rem;padding:.28rem .65rem;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line-s);color:var(--navy)}
 .ok-legend .ic,.ok-p .ic{width:1em;height:1em;flex:none}
@@ -954,6 +959,7 @@ function attView(){
     <p>إجراءات اتخذتها الإدارة لتنظيم الأعذار وإتاحة فرص استكمال تسجيل الحضور، وفق ضوابط معلنة للطالبات.</p>
   </section>
   <div class="att-note">${ic("info")}<span><b>توثيق لإجراءات سابقة:</b> تُعرض هذه الإجراءات والروابط بوصفها مراجع تاريخية من الإعلانات الأصلية، ولا تعني أن الاستمارات ما زالت تستقبل الردود حاليًا.</span></div>
+  <div class="att-exam" role="note">${ic("calendar")}<div><b>الاختبارات الاستدراكية</b><span>يُعلن عن موعد الاختبارات الاستدراكية لاحقًا.</span></div></div>
   <div class="att-cards">
     ${card("ac-exc","fileCheck","الإجراء الأول",ATT.exc.short,ATT.exc.summary,[["fileCheck",`${ATT.exc.list.length} أعذار مقبولة بإثباتاتها`],["check","إثبات العذر داخل الاستمارة"],["shield","دراسة الطلبات وفق الضوابط"],["buoy","استثناء معتمد لطالبات بلاد الحرب"]],"att-exc","عرض إجراءات الأعذار")}
     ${card("ac-wk","calendar","الإجراء الثاني",ATT.wk.short,ATT.wk.summary,[["clock","موعد الاستدراك يُعلن عنه لاحقًا"],["calendar",`روابط ${ATT.wk.weeks.length} أسبوعًا دراسيًا`],["repeat","اعتماد الرد الأول فقط"]],"att-weeks","عرض الأسابيع وروابطها")}
