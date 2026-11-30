@@ -956,7 +956,7 @@ function attView(){
   <div class="att-note">${ic("info")}<span><b>توثيق لإجراءات سابقة:</b> تُعرض هذه الإجراءات والروابط بوصفها مراجع تاريخية من الإعلانات الأصلية، ولا تعني أن الاستمارات ما زالت تستقبل الردود حاليًا.</span></div>
   <div class="att-cards">
     ${card("ac-exc","fileCheck","الإجراء الأول",ATT.exc.short,ATT.exc.summary,[["fileCheck",`${ATT.exc.list.length} أعذار مقبولة بإثباتاتها`],["check","إثبات العذر داخل الاستمارة"],["shield","دراسة الطلبات وفق الضوابط"],["buoy","استثناء معتمد لطالبات بلاد الحرب"]],"att-exc","عرض إجراءات الأعذار")}
-    ${card("ac-wk","calendar","الإجراء الثاني",ATT.wk.short,ATT.wk.summary,[["calendar",`روابط ${ATT.wk.weeks.length} أسبوعًا دراسيًا`],["repeat","اعتماد الرد الأول فقط"]],"att-weeks","عرض الأسابيع وروابطها")}
+    ${card("ac-wk","calendar","الإجراء الثاني",ATT.wk.short,ATT.wk.summary,[["clock","موعد الاستدراك يُعلن عنه لاحقًا"],["calendar",`روابط ${ATT.wk.weeks.length} أسبوعًا دراسيًا`],["repeat","اعتماد الرد الأول فقط"]],"att-weeks","عرض الأسابيع وروابطها")}
   </div>
   <div class="statement"><div class="pat"></div><p>«${esc(ATT.closing)}»</p></div>`;
 }
@@ -990,7 +990,8 @@ function showAttWeeks(){
   openModal(`${mHead(`<span>${esc(ATT.dept)}</span><span>›</span><span>الإجراء الثاني</span>`,"إعادة فتح استمارات الحضور والغياب")}
   <div class="m-body">
     <div class="gact"><h5>${ic("target")}الهدف</h5><p>${esc(W.goal)}</p></div>
-    <div class="blk"><h5>${ic("clipboard")}آلية التنفيذ</h5>${attList(W.steps)}</div>
+    <div class="att-dl">${ic("clock")}<div><small>موعد الاستدراك</small><b>يُعلن عنه لاحقًا</b></div></div>
+    <div class="blk" style="margin-top:1.1rem"><h5>${ic("clipboard")}آلية التنفيذ</h5>${attList(W.steps)}</div>
     <div class="blk"><h5>${ic("link")}روابط استمارات الأسابيع</h5>
       <p style="margin:0;font-size:.85rem;color:var(--ink2)">مرتبة تصاعديًا، وتفتح الروابط الأصلية في نافذة جديدة بوصفها مراجع تاريخية.</p>
       <div class="wk-grid">${wk.map(([n,u],i)=>`<a class="wk" href="${esc(u)}" target="_blank" rel="noopener" style="animation-delay:${i*35}ms" aria-label="استمارة الأسبوع ${n}"><small>الأسبوع</small><b>${n}</b><span>${ic("link")}فتح الاستمارة</span></a>`).join("")}</div>
