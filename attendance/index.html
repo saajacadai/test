@@ -749,6 +749,18 @@ kbd{font-family:var(--f-head);font-size:.8em;background:#fff;border:1px solid va
 .att-exam div{display:flex;flex-direction:column;gap:.15rem}
 .att-exam b{font-family:var(--f-head);font-weight:700;font-size:1.05rem;color:var(--pink-t)}
 .att-exam span{font-size:.98rem;line-height:1.6}
+.reg-open{margin:1rem 0 0;padding:1.1rem 1.25rem;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 2px var(--cyan),0 10px 24px -16px rgba(56,181,218,.9)}
+.m-body .reg-open{margin:0 0 1.1rem}
+.ro-h{display:flex;align-items:center;gap:.7rem;margin-bottom:.75rem}
+.ro-i{flex:none;display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:12px;background:var(--cyan);color:#fff}
+.ro-i .ic{width:1.3rem;height:1.3rem}
+.ro-h b{font-family:var(--f-head);font-weight:700;font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--navy);line-height:1.4}
+.ro-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:.65rem}
+.ro-list li{display:flex;gap:.7rem;align-items:flex-start;padding:.8rem .95rem;border-radius:14px;background:#EFFAFE}
+.ro-n{flex:none;padding:.2rem .7rem;border-radius:999px;background:var(--navy);color:#fff;font-family:var(--f-head);font-weight:700;font-size:.82rem;line-height:1.7}
+.ro-list p{margin:0;font-size:.97rem;line-height:1.75;color:var(--navy-r)}
+.ro-tip{display:flex;gap:.5rem;align-items:flex-start;margin:.8rem 0 0;padding:.7rem .95rem;border-radius:12px;background:var(--pink-l);color:var(--navy-r);font-family:var(--f-head);font-weight:500;font-size:.95rem;line-height:1.7}
+.ro-tip .ic{flex:none;color:var(--pink-i);margin-top:.3em}
 .ok-legend{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .8rem}
 .ok-legend span{display:inline-flex;align-items:center;gap:.3rem;font-size:.8rem;padding:.28rem .65rem;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line-s);color:var(--navy)}
 .ok-legend .ic,.ok-p .ic{width:1em;height:1em;flex:none}
@@ -923,11 +935,18 @@ const ATT={
     goal:"إتاحة فرصة استدراكية للطالبات اللاتي فاتهن تسجيل الحضور خلال الأسابيع الدراسية السابقة.",
     steps:[
       "إعادة إتاحة روابط استمارات الأسابيع المحددة.",
-      "توجيه الطالبة إلى تعبئة استمارات الأسابيع التي لم تسجل فيها فقط.",
       "توضيح أن رسالة «لقد ساهمتِ بالرد من قبل» تعني وجود رد سابق.",
       "عدم مطالبة الطالبة بإعادة التسجيل إن كانت متأكدة من إتمامه.",
       "عند وجود شك في التسجيل السابق، يمكن للطالبة تعبئة الاستمارة، مع اعتماد الرد الأول فقط."
     ],
+    open:{
+      head:"إمكانية تسجيل الحضور وتعديله عبر البوابة متاحة",
+      items:[
+        ["أولًا","الطالبة التي استمعت للمحاضرات ولم تتمكن من تسجيل حضورها سابقًا، يمكنها الآن استكمال تسجيل الأسابيع التي لم تُنجزها."],
+        ["ثانيًا","الطالبة التي سبق أن سجّلت الغياب، ثم استمعت للمحاضرة، يمكنها تعديل تسجيلها واختيار «حضور» بدلًا من «غياب»."]
+      ],
+      tip:"نرجو منكنّ مراجعة تسجيلاتكنّ واستكمال ما فاتكنّ، مع تحرّي الدقة والصدق في التسجيل."
+    },
     weeks:[
       [2,"https://forms.gle/ugQd9ay7gFn2xeWB6"],[3,"https://forms.gle/b4ojXV16uFwDKxaH8"],[4,"https://forms.gle/oportR8vWfoyS1mi8"],
       [5,"https://forms.gle/5kHSJhTWz9it7G7k8"],[6,"https://forms.gle/hrm6AnpvCAWvyaYU8"],[7,"https://forms.gle/1LSdXf18XD2mVaMm6"],
@@ -958,11 +977,12 @@ function attView(){
     <h1>${esc(ATT.title)}</h1>
     <p>إجراءات اتخذتها الإدارة لتنظيم الأعذار وإتاحة فرص استكمال تسجيل الحضور، وفق ضوابط معلنة للطالبات.</p>
   </section>
-  <div class="att-note">${ic("info")}<span><b>توثيق لإجراءات سابقة:</b> تُعرض هذه الإجراءات والروابط بوصفها مراجع تاريخية من الإعلانات الأصلية، ولا تعني أن الاستمارات ما زالت تستقبل الردود حاليًا.</span></div>
+  <div class="att-note">${ic("info")}<span><b>توثيق للإجراءات المعتمدة:</b> تُعرض هذه الإجراءات والروابط كما وردت في الإعلانات الأصلية.</span></div>
+  ${regOpen()}
   <div class="att-exam" role="note">${ic("calendar")}<div><b>الاختبارات الاستدراكية</b><span>يُعلن عن موعد الاختبارات الاستدراكية لاحقًا.</span></div></div>
   <div class="att-cards">
     ${card("ac-exc","fileCheck","الإجراء الأول",ATT.exc.short,ATT.exc.summary,[["fileCheck",`${ATT.exc.list.length} أعذار مقبولة بإثباتاتها`],["check","إثبات العذر داخل الاستمارة"],["shield","دراسة الطلبات وفق الضوابط"],["buoy","استثناء معتمد لطالبات بلاد الحرب"]],"att-exc","عرض إجراءات الأعذار")}
-    ${card("ac-wk","calendar","الإجراء الثاني",ATT.wk.short,ATT.wk.summary,[["clock","موعد الاستدراك يُعلن عنه لاحقًا"],["calendar",`روابط ${ATT.wk.weeks.length} أسبوعًا دراسيًا`],["repeat","اعتماد الرد الأول فقط"]],"att-weeks","عرض الأسابيع وروابطها")}
+    ${card("ac-wk","calendar","الإجراء الثاني",ATT.wk.short,ATT.wk.summary,[["check","تسجيل الحضور وتعديله متاح الآن"],["clock","موعد الاستدراك يُعلن عنه لاحقًا"],["calendar",`روابط ${ATT.wk.weeks.length} أسبوعًا دراسيًا`],["repeat","اعتماد الرد الأول فقط"]],"att-weeks","عرض الأسابيع وروابطها")}
   </div>
   <div class="statement"><div class="pat"></div><p>«${esc(ATT.closing)}»</p></div>`;
 }
@@ -991,15 +1011,22 @@ function showAttExc(){
     ${attImpact(E.impact)}
   </div>${attFoot}`);
 }
+function regOpen(){
+  const O=ATT.wk.open;
+  return `<div class="reg-open" role="note"><div class="ro-h"><span class="ro-i">${ic("check")}</span><b>${esc(O.head)}</b></div>
+    <ol class="ro-list">${O.items.map(([n,t])=>`<li><span class="ro-n">${esc(n)}</span><p>${esc(t)}</p></li>`).join("")}</ol>
+    <p class="ro-tip">${ic("spark")}<span>${esc(O.tip)}</span></p></div>`;
+}
 function showAttWeeks(){
   const W=ATT.wk,wk=[...W.weeks].sort((a,b)=>a[0]-b[0]);
   openModal(`${mHead(`<span>${esc(ATT.dept)}</span><span>›</span><span>الإجراء الثاني</span>`,"إعادة فتح استمارات الحضور والغياب")}
   <div class="m-body">
     <div class="gact"><h5>${ic("target")}الهدف</h5><p>${esc(W.goal)}</p></div>
+    ${regOpen()}
     <div class="att-dl">${ic("clock")}<div><small>موعد الاستدراك</small><b>يُعلن عنه لاحقًا</b></div></div>
     <div class="blk" style="margin-top:1.1rem"><h5>${ic("clipboard")}آلية التنفيذ</h5>${attList(W.steps)}</div>
     <div class="blk"><h5>${ic("link")}روابط استمارات الأسابيع</h5>
-      <p style="margin:0;font-size:.85rem;color:var(--ink2)">مرتبة تصاعديًا، وتفتح الروابط الأصلية في نافذة جديدة بوصفها مراجع تاريخية.</p>
+      <p style="margin:0;font-size:.85rem;color:var(--ink2)">مرتبة تصاعديًا، وتفتح الروابط الأصلية في نافذة جديدة.</p>
       <div class="wk-grid">${wk.map(([n,u],i)=>`<a class="wk" href="${esc(u)}" target="_blank" rel="noopener" style="animation-delay:${i*35}ms" aria-label="استمارة الأسبوع ${n}"><small>الأسبوع</small><b>${n}</b><span>${ic("link")}فتح الاستمارة</span></a>`).join("")}</div>
       <p class="tnote">${ic("info")}<span>لم ترد في الإعلان روابط للأسبوعين 1 و9.</span></p></div>
     ${attImpact(W.impact)}
