@@ -978,11 +978,10 @@ function attView(){
     <p>إجراءات اتخذتها الإدارة لتنظيم الأعذار وإتاحة فرص استكمال تسجيل الحضور، وفق ضوابط معلنة للطالبات.</p>
   </section>
   <div class="att-note">${ic("info")}<span><b>توثيق للإجراءات المعتمدة:</b> تُعرض هذه الإجراءات والروابط كما وردت في الإعلانات الأصلية.</span></div>
-  ${regOpen()}
   <div class="att-exam" role="note">${ic("calendar")}<div><b>الاختبارات الاستدراكية</b><span>يُعلن عن موعد الاختبارات الاستدراكية لاحقًا.</span></div></div>
   <div class="att-cards">
     ${card("ac-exc","fileCheck","الإجراء الأول",ATT.exc.short,ATT.exc.summary,[["fileCheck",`${ATT.exc.list.length} أعذار مقبولة بإثباتاتها`],["check","إثبات العذر داخل الاستمارة"],["shield","دراسة الطلبات وفق الضوابط"],["buoy","استثناء معتمد لطالبات بلاد الحرب"]],"att-exc","عرض إجراءات الأعذار")}
-    ${card("ac-wk","calendar","الإجراء الثاني",ATT.wk.short,ATT.wk.summary,[["check","تسجيل الحضور وتعديله متاح الآن"],["clock","موعد الاستدراك يُعلن عنه لاحقًا"],["calendar",`روابط ${ATT.wk.weeks.length} أسبوعًا دراسيًا`],["repeat","اعتماد الرد الأول فقط"]],"att-weeks","عرض الأسابيع وروابطها")}
+    ${card("ac-wk","calendar","الإجراء الثاني",ATT.wk.short,ATT.wk.summary,[["clock","موعد الاستدراك يُعلن عنه لاحقًا"],["calendar",`روابط ${ATT.wk.weeks.length} أسبوعًا دراسيًا`],["repeat","اعتماد الرد الأول فقط"]],"att-weeks","عرض الأسابيع وروابطها")}
   </div>
   <div class="statement"><div class="pat"></div><p>«${esc(ATT.closing)}»</p></div>`;
 }
